@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f0f13" />
+  <title>QuickLift Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top ios-safe">
+    <div class="brand">
+      <div class="logo">QL</div>
+      <h1>QuickLift Pro</h1>
+    </div>
+    <button id="installBtn" class="ghost">Install</button>
+  </header>
+
+  <main id="screen">
+
+    <!-- WORKOUT -->
+    <section id="page-workout" class="page active">
+      <div class="pane">
+        <div class="toolbar">
+          <div class="row wrap">
+            <label class="select">
+              <span>Week</span>
+              <select id="wkWeek"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            </label>
+            <label class="select">
+              <span>Day</span>
+              <select id="wkDay"></select>
+            </label>
+            <label class="select">
+              <span>Session</span>
+              <select id="wkSession"><option>AM</option><option>PM</option></select>
+            </label>
+            <label class="select">
+              <span>Duration</span>
+              <select id="wkDuration">
+                <option>30m</option><option selected>45m</option><option>60m</option><option>75m</option>
+              </select>
+            </label>
+            <label class="select">
+              <span>Equipment</span>
+              <select id="wkEquip">
+                <option selected>Default</option>
+                <option>Barbell</option><option>Dumbbells</option><option>Kettlebell</option><option>Bodyweight</option>
+              </select>
+            </label>
+          </div>
+          <div id="targetMuscles" class="chips"></div>
+        </div>
+
+        <div id="exerciseList"></div>
+
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="page-history" class="page">
+      <div class="pane">
+        <div class="row">
+          <h2>History</h2>
+          <input id="hFilter" class="search" placeholder="Search exercise..."/>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section id="page-plan" class="page">
+      <div class="pane">
+        <div class="row wrap">
+          <h2 style="margin:0">Program Plan</h2>
+          <label class="select">
+            <span>Week</span>
+            <select id="plWeek"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          </label>
+          <button id="seedProgram" class="ghost">Reload PDF Plan</button>
+        </div>
+        <div id="planView"></div>
+        <div class="card">
+          <h3>Add / Edit</h3>
+          <div class="grid4">
+            <label>Day<select id="plDay"></select></label>
+            <label>Session<select id="plSession"><option>AM</option><option>PM</option></select></label>
+            <label>Exercise<input id="plName" placeholder="e.g. Back Squat"/></label>
+            <label>Target<input id="plTarget" placeholder="5x3 @80–85% (rest 180)"/></label>
+          </div>
+          <div class="row">
+            <button id="addToPlan" class="primary">Save to Week</button>
+            <button id="clearWeek" class="ghost danger">Clear This Week</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- LEARN -->
+    <section id="page-learn" class="page">
+      <div class="pane">
+        <div class="row wrap">
+          <h2 style="margin:0">How‑To Library</h2>
+          <label class="select">
+            <span>Week</span>
+            <select id="lnWeek"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          </label>
+          <label class="select">
+            <span>Day</span>
+            <select id="lnDay"></select>
+          </label>
+          <label class="select">
+            <span>Session</span>
+            <select id="lnSession"><option>AM</option><option>PM</option></select>
+          </label>
+        </div>
+        <div class="row" style="gap:.6rem;margin:.4rem 0 0.4rem">
+          <button id="lnPlayAll" class="primary">Play All for This Session</button>
+          <button id="lnAddDefaults" class="ghost">Add Suggested Videos</button>
+        </div>
+        <p class="muted">Tap a tile to watch, or add your favorite link from YouTube or TikTok (e.g., JPG coaching).</p>
+        <div id="learnGrid" class="learnGrid"></div>
+      </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section id="page-charts" class="page">
+      <div class="pane">
+        <div class="row"><h2>Progress</h2><select id="chartExercise"></select></div>
+        <canvas id="chartCanvas" width="1100" height="420"></canvas>
+        <p class="muted">Estimated 1RM (Epley) best per day. Logs include the selected week.</p>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="page-settings" class="page">
+      <div class="pane">
+        <div class="card">
+          <h2>Data & Appearance</h2>
+          <div class="row wrap">
+            <button id="openCalc" class="ghost">Set Maxes from Triple</button>
+            <button id="applyWeekLoads" class="ghost">Auto-fill Today</button>
+            <button id="exportMetrics" class="ghost">Export Speed/Jump CSV</button>
+          </div>
+          <div class="row wrap">
+            <button id="exportJSON" class="primary">Export</button>
+            <input id="importFile" type="file" accept="application/json"/>
+            <button id="importJSON">Import</button>
+          </div>
+          <p class="muted">All data stays on your device. Tip: export before switching phones.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom action bar (safe-area aware) -->
+  <div class="actionBar ios-safe">
+    <button id="startRestAll" class="ghost">⏱ Rest 90</button>
+    <button id="finishWorkout" class="primary">Finish Workout</button>
+  </div>
+
+  <!-- Bottom tab bar -->
+  <nav class="bottom ios-safe">
+    <button data-page="page-workout" class="active">Workout</button>
+    <button data-page="page-history">History</button>
+    <button data-page="page-plan">Plan</button>
+    <button data-page="page-learn">Learn</button>
+    <button data-page="page-charts">Charts</button>
+    <button data-page="page-settings">Settings</button>
+  </nav>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-inner">
+      <div class="row"><strong id="modalTitle"></strong><button id="modalClose" class="ghost">Close</button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+</body>
+</html>

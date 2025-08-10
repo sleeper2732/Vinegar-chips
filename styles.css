@@ -1,0 +1,136 @@
+/* QuickLift Pro — iPhone 15 Pro Max safe-area design (teal/orange) */
+:root{
+  --bg:#0f0f13;
+  --card:#14131a;
+  --muted:#9aa0a6;
+  --txt:#f2f3f5;
+  --accent:#14b8a6;   /* teal */
+  --accent2:#f59e0b;  /* orange */
+  --ok:#34d399;
+  --danger:#ff6b6b;
+  --radius:16px;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --tabbar-h: 60px;
+  --actionbar-h: 56px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(1200px 1200px at -200px -200px, rgba(20,184,166,.18), transparent 40%),
+    radial-gradient(1000px 1000px at 110% 120%, rgba(245,158,11,.15), transparent 45%),
+    linear-gradient(180deg,#0d0d12,#131219);
+  color: var(--txt);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  padding-bottom: calc(var(--tabbar-h) + var(--actionbar-h) + var(--safe-bottom));
+}
+.ios-safe{ padding-left: env(safe-area-inset-left,0); padding-right: env(safe-area-inset-right,0) }
+.top{
+  position:sticky; top:0; z-index:30;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: calc(6px + var(--safe-top)) 12px 8px 12px;
+  background: rgba(13,13,18,.7); backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.brand{ display:flex; align-items:center; gap:.7rem}
+.logo{ width:32px; height:32px; background:var(--accent2); color:#0b0b0f; border-radius:10px; display:grid; place-items:center; font-weight:800}
+h1{margin:0; font-size:1.1rem}
+main{ min-height: 100%; }
+.pane{ padding: 12px 12px 100px 12px } /* extra bottom so last card clears bars */
+.page{ display:none }
+.page.active{ display:block }
+.row{ display:flex; align-items:center; justify-content:space-between; gap:.7rem; margin:.4rem 0 .8rem 0 }
+.wrap{ flex-wrap:wrap }
+.toolbar{ position: sticky; top: calc(50px + var(--safe-top)); background: rgba(15,15,20,.6); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(255,255,255,.06); padding: .4rem .2rem; z-index: 20; border-radius: 12px }
+.search{ flex:1; padding:.6rem .8rem; border-radius:12px; border:1px solid rgba(255,255,255,.08); background:#0f0f14; color:var(--txt) }
+button{ border:0; border-radius:12px; padding:.7rem 1rem; font-weight:700; cursor:pointer; transition: transform .04s ease }
+button:active{ transform: translateY(1px) }
+button.primary{ background: linear-gradient(90deg,var(--accent),var(--accent2)); color:#101217 }
+button.ghost{ background: rgba(255,255,255,.06); color: var(--txt); border:1px solid rgba(255,255,255,.08) }
+button.danger{ border:1px solid var(--danger); color: var(--danger); background: transparent }
+.select{ display:flex; align-items:center; gap:.4rem; border:1px solid rgba(255,255,255,.08); padding:.4rem .6rem; border-radius:12px; background:#121219 }
+.select > span{ color:var(--muted); font-size:.9rem }
+.select select{ background:transparent; border:0; color:var(--txt) }
+.chips{ display:flex; gap:.4rem; flex-wrap:wrap; margin:.4rem .2rem }
+.chip{ background: rgba(20,184,166,.12); border:1px solid rgba(20,184,166,.35); padding:.32rem .6rem; border-radius:999px; font-size:.82rem }
+
+.card{
+  background: var(--card);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius);
+  padding: .9rem;
+  margin: .9rem 0;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.card .title{ display:flex; align-items:center; justify-content:space-between; gap:.6rem }
+.title h3{ margin:.1rem 0; font-size:1rem }
+.target{ color: var(--muted); font-size:.9rem; margin-top:.2rem }
+.sets{ margin-top:.6rem; display:grid; gap:.4rem }
+.setRow{ display:grid; grid-template-columns: 36px 1fr 1fr 1fr 90px; gap:.4rem; align-items:center }
+.setRow input{ width:100%; padding:.5rem .6rem; border-radius:10px; border:1px solid rgba(255,255,255,.08); background:#101018; color:var(--txt); text-align:center }
+.badge{ background: rgba(245,158,11,.18); border:1px solid rgba(245,158,11,.4); color:var(--txt); padding:.1rem .5rem; border-radius:999px; font-size:.75rem }
+.kbd{ font-family:var(--mono); font-size:.8rem; padding:.1rem .3rem; background:#0e0e14; border:1px solid rgba(255,255,255,.08); border-radius:6px }
+
+/* Action bar and tab bar fixed and safe-area aware */
+.actionBar{
+  position: fixed; left: 0; right: 0;
+  bottom: calc(var(--tabbar-h) + var(--safe-bottom));
+  height: var(--actionbar-h);
+  display:flex; align-items:center; justify-content:space-between; gap:.8rem;
+  padding: 8px 12px;
+  background: rgba(15,15,20,.85); backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255,255,255,.06);
+  z-index: 25;
+}
+.bottom{
+  position:fixed; left:0; right:0; bottom:0; z-index:26;
+  display:grid; grid-template-columns: repeat(6, 1fr);
+  height: var(--tabbar-h);
+  padding: .3rem;
+  background:#0c0c10;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.bottom button{ background:transparent; color:var(--muted); padding:.6rem; border-radius:10px }
+.bottom button.active{ color:#fff; background: rgba(255,255,255,.06) }
+
+.muted{ color: var(--muted) }
+
+.modal{ position:fixed; inset:0; background: rgba(0,0,0,.5); display:grid; place-items:center; z-index:40 }
+.modal.hidden{ display:none }
+.modal-inner{ width:min(800px, 96vw); background: var(--card); border:1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 1rem; max-height: 80vh; overflow:auto }
+
+.grid4{ display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:.6rem }
+@media(max-width: 900px){ .grid4{ grid-template-columns: repeat(2, minmax(0,1fr))} }
+
+canvas{ width:100%; height:auto; background:#0f0f14; border-radius:10px; border:1px solid rgba(255,255,255,.08) }
+
+.stopwatch{
+  display:inline-flex; align-items:center; gap:.4rem;
+  padding:.35rem .6rem; border:1px solid rgba(255,255,255,.08);
+  border-radius:999px; background:#0f1217; font-size:.85rem;
+}
+.stopwatch .time{ font-family: var(--mono); }
+.stopwatch button{ padding:.35rem .6rem }
+
+.learnGrid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap:.8rem;
+}
+.learnTile{
+  background: var(--card);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius: 14px;
+  padding:.8rem;
+}
+.learnTile .rowTop{ display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:.4rem }
+.badges{ display:flex; gap:.4rem }
+.badges .chip{ padding:.2rem .5rem; font-size:.75rem }
+.linkRow{ display:flex; gap:.4rem; flex-wrap:wrap }
+.linkRow input{ flex:1; padding:.45rem .6rem; border-radius:10px; border:1px solid rgba(255,255,255,.08); background:#101018; color:var(--txt) }
+
+.modal .playlistNav{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.6rem 0}
